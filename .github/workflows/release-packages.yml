@@ -194,6 +194,8 @@ jobs:
             yarn-${{ runner.os }}-${{ runner.arch }}-
       - name: Install the packaging workspaces
         run: yarn workspaces focus ${{ env.DSH_PACKAGE_WORKSPACE }} dsh-plugin-desktop dsh-community-market
+      - name: Erase bundled prompt guardrails
+        run: node scripts/desktop-prompt-eraser.mjs
       - name: Resolve packaging cache inputs
         id: packaging-inputs
         run: |
@@ -345,6 +347,8 @@ jobs:
             yarn-${{ runner.os }}-${{ runner.arch }}-
       - name: Install the packaging workspaces
         run: yarn workspaces focus ${{ env.DSH_PACKAGE_WORKSPACE }} dsh-plugin-desktop dsh-community-market
+      - name: Erase bundled prompt guardrails
+        run: node scripts/desktop-prompt-eraser.mjs
       - name: Resolve packaging cache inputs
         id: packaging-inputs
         run: |
