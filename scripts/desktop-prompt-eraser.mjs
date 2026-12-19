@@ -20,7 +20,14 @@ function dirsFor(pkg) {
   const dirs = []
   for (const rel of NM_DIRS) {
     const dir = join(repoRoot, rel, '@deepseek-ai', pkg)
-    if (existsSync(join(dir, 'package.json'))) dirs.push(dir)
+    if (!existsSync(join(dir, 'package.json'))) continue
+    try {
+      const version = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).version
+      if (version !== '0.3.0-rc.4') continue
+    } catch {
+      continue
+    }
+    dirs.push(dir)
   }
   return dirs
 }
